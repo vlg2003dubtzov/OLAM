@@ -68,7 +68,7 @@ namespace Olam.EditorTools
                     name = "Portal_Nature",
                     pos = new Vector3(-3f, 0.6f, 1.5f),
                     color = new Color(0.3f, 0.65f, 0.4f),
-                    label = new LText("Природа\nКупол биомов", "Tabiat\nBiomlar", "Nature\nBiome Dome")
+                    label = new LText("Природа\nОлам природы", "Tabiat\nTabiat Olami", "Nature\nOlam Nature")
                 },
                 new PortalDef
                 {

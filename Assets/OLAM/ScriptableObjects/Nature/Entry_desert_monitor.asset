@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "\xABCho\u2018l timsohi\xBB 1,5 m gacha! Odamdan tezroq, ilon va chayonlarga ov qiladi."
     en: "Desert \u201Ccrocodile\u201D up to 1.5 m! Faster than a human; hunts snakes and scorpions."
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 04551731ba913b645ba2710f517201ce, type: 3}
+  narrationUz: {fileID: 8300000, guid: f07065d3b9baac14fae79d45259935a7, type: 3}
+  narrationEn: {fileID: 8300000, guid: 3a9189cbc80bde24d966be0dcfcf54ea, type: 3}
   biome: 0
   category: 2
   status: 1

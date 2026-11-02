@@ -18,7 +18,20 @@ namespace Olam.EditorTools
         const string PrefabRoot = "Assets/OLAM/Models/Rodin/Prefabs";
 
         // Тонкие листья и ветки должны быть видны с обеих сторон
-        static readonly string[] DoubleSidedSets = { "tulip_greigii", "saxaul_black" };
+        static readonly string[] DoubleSidedSets =
+        {
+            "tulip_greigii", "saxaul_black",
+            "tulip_uzbekistanica", "eremurus_yellow", "eremurus_pink",
+            "juzgun", "archa_juniper_young", "tugai_reed",
+        };
+
+        // Сухой сырцовый кирпич почти не блестит, а гладкость у Rodin ≈ 0,5 — оставляем около трети
+        static readonly string[] MatteSets =
+        {
+            "toprak_ruins", "toprak_ruin_breach", "kitchen_clay_stove", "mossy_boulder", "kitchen_barrel", "hub_doors",
+            "museum_wall_long", "museum_wall_gate", "tandoor_wall_plain", "tandoor_wall_entrance",
+            "tandoor_wall_niche", "kitchen_firewood",
+        };
 
         [MenuItem("OLAM/Rodin/Build Prefabs")]
         public static void BuildAll()
@@ -69,7 +82,7 @@ namespace Olam.EditorTools
             if (metallic != null)
             {
                 mat.SetTexture("_MetallicGlossMap", metallic);
-                mat.SetFloat("_Smoothness", 1f);
+                mat.SetFloat("_Smoothness", System.Array.IndexOf(MatteSets, set) >= 0 ? 0.35f : 1f);
                 mat.SetFloat("_SmoothnessTextureChannel", 0f);
                 mat.EnableKeyword("_METALLICSPECGLOSSMAP");
             }
@@ -104,12 +117,14 @@ namespace Olam.EditorTools
             }
         }
 
-        // Тандыр и стол стоят на месте — точный MeshCollider; барс и лепёшки — BoxCollider по габаритам.
+        // Тандыр, стол и руины стоят на месте — точный MeshCollider; барс и лепёшки — BoxCollider по габаритам.
         static void AddCollider(GameObject go, string set)
         {
             var filter = go.GetComponentInChildren<MeshFilter>();
             if (filter == null) return;
-            if (set.StartsWith("tandoor") || set == "work_table")
+            if (set.StartsWith("tandoor") || set == "work_table" || set.StartsWith("toprak_ruin") || set == "mossy_boulder"
+                || set == "hub_doors" || set == "kitchen_clay_stove" || set == "kitchen_barrel"
+                || set.StartsWith("museum_wall"))
                 filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
             else
                 filter.gameObject.AddComponent<BoxCollider>();

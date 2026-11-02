@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Barglari yo\u2018q daraxt! +50\xB0C da suvni saqlash uchun yashil novdalar bilan nafas oladi. Ildizlari 20 m gacha."
     en: "A leafless tree! To save water at +50\xB0C it breathes through green twigs. Roots reach 20 m deep."
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 84e75213c56686544a2ab0619e2d786c, type: 3}
+  narrationUz: {fileID: 8300000, guid: d2e874d2dc4a9df41931bf62609bdb88, type: 3}
+  narrationEn: {fileID: 8300000, guid: 94e79094298773541992a8f42f4181a4, type: 3}
   biome: 0
   category: 0
   status: 0

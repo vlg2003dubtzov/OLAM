@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: Amudaryo tugaylari daraxti. Bitta daraxtida turli shakldagi barglar.
     en: "Tree of Amudarya tugai thickets. Different leaf shapes on one tree \u2014 a floodplain chameleon."
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: b79286a05f8c1354e849e64d90c8c78d, type: 3}
+  narrationUz: {fileID: 8300000, guid: 720b2a6690ec40e4bbb036e798be8024, type: 3}
+  narrationEn: {fileID: 8300000, guid: 2381579672e63e942bb9b0c0a5ab0839, type: 3}
   biome: 4
   category: 0
   status: 0

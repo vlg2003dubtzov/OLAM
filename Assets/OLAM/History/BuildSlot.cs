@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
+using Olam.Core;
+using Olam.UI;
 
 namespace Olam.History
 {
@@ -14,6 +16,8 @@ namespace Olam.History
         [SerializeField] SlotState state = SlotState.Open;
         [SerializeField] Transform snapPoint;
         [SerializeField] UnityEvent onFilled;
+        [SerializeField] string questId = "place_piece";
+        [SerializeField] bool showLessonCard = true;
 
         public SlotState State => state;
         public string RequiredPieceId => requiredPieceId;
@@ -28,7 +32,14 @@ namespace Olam.History
             var anchor = snapPoint != null ? snapPoint : transform;
             piece.SnapTo(anchor);
             onFilled?.Invoke();
+
+            if (!string.IsNullOrEmpty(questId))
+                QuestManager.Instance?.Report(questId);
+            if (showLessonCard)
+                OlamMissionPanel.ShowCard(HistoryText.PieceCardTitle, HistoryText.PieceCardBody);
+            OlamGuideVoice.Instance?.SpeakCue("piece_placed");
             return true;
         }
     }
 }
+

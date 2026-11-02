@@ -18,11 +18,13 @@ namespace Olam.Nature
         void Awake()
         {
             if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
+                Destroy(Instance); // не сносить OLAM_Systems целиком
             Instance = this;
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void Register(EncyclopediaEntry entry)

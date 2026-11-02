@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Olam.Core.EncyclopediaEntry
   id: snow_leopard
   title:
-    ru: "\u0421\u043D\u0435\u0436\u043D\u044B\u0439 \u0431\u0430\u0440\u0441"
-    uz: Qor qoploni
-    en: Snow leopard
+    ru: "\u0418\u0440\u0431\u0438\u0441 (\u0441\u043D\u0435\u0436\u043D\u044B\u0439 \u0431\u0430\u0440\u0441)"
+    uz: "Irbus (qor qoploni)"
+    en: "Irbis (snow leopard)"
   scientificName: Panthera uncia
   description:
-    ru: "\u0412\u043B\u0430\u0441\u0442\u0435\u043B\u0438\u043D \u0432\u0435\u0440\u0448\u0438\u043D (~4000 \u043C). \u041F\u0443\u0448\u0438\u0441\u0442\u044B\u0439 \u0445\u0432\u043E\u0441\u0442 \u2014 \u0440\u0443\u043B\u044C \u0432 \u043F\u0440\u044B\u0436\u043A\u0435 \u0434\u043E 14 \u043C \u0438 \u0448\u0430\u0440\u0444 \u0432\u043E \u0441\u043D\u0435."
-    uz: "Cho\u2018qqilar egasi (~4000 m). Dumini rul va sharf sifatida ishlatadi, sakrash 14 m gacha."
-    en: Lord of peaks (~4000 m). Fluffy tail steers leaps up to 14 m and wraps like a scarf when sleeping.
+    ru: "\u0418\u0440\u0431\u0438\u0441 \u2014 \u0445\u0438\u0449\u043D\u0438\u043A \u0432\u044B\u0441\u043E\u043A\u043E\u0433\u043E\u0440\u0438\u0439 \u0422\u044F\u043D\u044C-\u0428\u0430\u043D\u044F; \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u0435\u0442\u0441\u044F \u0438 \u0432 \u0427\u0430\u0442\u043A\u0430\u043B\u044C\u0441\u043A\u043E\u043C \u0445\u0440\u0435\u0431\u0442\u0435. \u041D\u0435 \u043F\u0443\u0442\u0430\u0442\u044C \u0441 \u0430\u0444\u0440\u0438\u043A\u0430\u043D\u0441\u043A\u0438\u043C \u043B\u0435\u043E\u043F\u0430\u0440\u0434\u043E\u043C. \u0421\u043B\u0435\u0434 \u043A\u0440\u0443\u043F\u043D\u044B\u0439, \u043E\u043A\u0440\u0443\u0433\u043B\u044B\u0439, \u0431\u0435\u0437 \u043A\u043E\u0433\u0442\u0435\u0439."
+    uz: "Irbus \u2014 Tyan-Shan yuqori tog\u2018 yirtqichi; Chotqol tizmasida ham uchraydi. Afrika qoploni bilan adashtirmang. Izi yirik, yumaloq, tirnoqsiz."
+    en: "The irbis (snow leopard) lives in the high Tian Shan, including the Chatkal range \u2014 not the African leopard. Tracks are large, round, clawless."
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 59bd9518633db754f82758a3808e14ab, type: 3}
+  narrationUz: {fileID: 8300000, guid: 6e1d4950ef0c77b4595adff89305d9c3, type: 3}
+  narrationEn: {fileID: 8300000, guid: e4a37a0a4fd66d949b1376961aa7cda8, type: 3}
   biome: 3
   category: 2
   status: 1

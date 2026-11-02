@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Tik qoyalarda yashaydi. Shoxlari corkdek. Forscha \xABilon yovuvchi\xBB."
     en: "Lives on sheer cliffs. Corkscrew horns. In Persian, \u201Cmarkhor\u201D means \u201Csnake-eater\u201D."
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 1ae010c95f0efd748942bdebe3fecdd1, type: 3}
+  narrationUz: {fileID: 8300000, guid: 3d8e470909bd8094a886a7ce9bbefc29, type: 3}
+  narrationEn: {fileID: 8300000, guid: d79754185c105e0449c5436dea170c7a, type: 3}
   biome: 3
   category: 2
   status: 1

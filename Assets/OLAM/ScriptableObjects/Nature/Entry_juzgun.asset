@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Barxanlar qo\u2018riqchisi. Mevalari shamolda dumalab qumni ushlab turadi."
     en: Guardian of dunes. Fluffy fruits roll like tumbleweed and fix the sand.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: d798a0081a4f83d4486fcbfb00732fb8, type: 3}
+  narrationUz: {fileID: 8300000, guid: ea40bb3bc08d2c34599e9b6d781bec8d, type: 3}
+  narrationEn: {fileID: 8300000, guid: b8c7469669968b340adb06f0e44e5df5, type: 3}
   biome: 0
   category: 0
   status: 0

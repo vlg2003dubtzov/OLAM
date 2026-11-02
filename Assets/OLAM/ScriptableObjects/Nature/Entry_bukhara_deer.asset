@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "\U0001F534 Qizil kitob. Tugaylar egasi. Shoxlari daryo irmoqlari kabi."
     en: Red List. Lord of the tugai. Antlers branch like floodplain channels.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 56b41effda170954b973d80e59a855e2, type: 3}
+  narrationUz: {fileID: 8300000, guid: 180ad70ecd7ebbf40a8ded71909740ef, type: 3}
+  narrationEn: {fileID: 8300000, guid: 3ef76b5298696e84fbcbe0dc082a7bf1, type: 3}
   biome: 4
   category: 2
   status: 1

@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Barcha olmalarning bobosi! DNK bo\u2018yicha deyarli barcha madaniy olmalar Tyan-Shandan."
     en: Grandmother of all apples! DNA shows almost all cultivars descend from Tian Shan wild apples.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: e24daa3a066760e4883fd52c3cec7e56, type: 3}
+  narrationUz: {fileID: 8300000, guid: cfa8cf93d1e63a44f928897ab22c005b, type: 3}
+  narrationEn: {fileID: 8300000, guid: 95c08dadc3609f84ca502a2b2589d9f6, type: 3}
   biome: 2
   category: 0
   status: 1

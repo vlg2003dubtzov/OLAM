@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3c3bb675aebef4894d4c0efa3b2d1e, type: 3}
+  m_Name: Space_Biome_Desert
+  m_EditorClassIdentifier: Assembly-CSharp::Olam.UI.SpaceInfo
+  sceneName: Biome_Desert
+  cover: {fileID: 2800000, guid: c90a8c30944ef0a4e8483ad17d90e333, type: 3}
+  focus: {x: 0.5, y: 0.42}
+  title:
+    ru: "\u041F\u0443\u0441\u0442\u044B\u043D\u044F"
+    uz: "Cho\u2018l"
+    en: Desert
+  kicker:
+    ru: "\u041A\u044B\u0437\u044B\u043B\u043A\u0443\u043C"
+    uz: Qizilqum
+    en: Kyzylkum
+  question:
+    ru: "\u041A\u0442\u043E \u0434\u0435\u0440\u0436\u0438\u0442 \u043F\u0435\u0441\u043A\u0438 \u0436\u0438\u0432\u044B\u043C\u0438?"
+    uz: Quemlar qumni tirik tutadi?
+    en: What keeps the sands alive?

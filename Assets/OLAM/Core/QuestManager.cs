@@ -31,12 +31,13 @@ namespace Olam.Core
         void Awake()
         {
             if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
+                Destroy(Instance); // цели биома со сцены; не Destroy(gameObject) хаба
             Instance = this;
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void Report(string id, int amount = 1)

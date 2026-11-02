@@ -1,0 +1,31 @@
+[
+ {
+  "set": "kitchen_firewood",
+  "src": "OLAM_kitchen_firewood.glb",
+  "parts": [
+   {
+    "name": "kitchen_firewood_main",
+    "tris_before": 89273,
+    "tris_after": 7999,
+    "size_m": [
+     0.4,
+     0.283,
+     0.248
+    ],
+    "fbx": "kitchen_firewood_main.fbx"
+   }
+  ],
+  "dropped": [],
+  "unmatched": [],
+  "joined_pieces": 1,
+  "scale_factor": 0.2106,
+  "textures": {
+   "size": 1024,
+   "maps": [
+    "base",
+    "mr",
+    "normal"
+   ]
+  }
+ }
+]

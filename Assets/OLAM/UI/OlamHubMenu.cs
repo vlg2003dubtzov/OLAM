@@ -147,6 +147,27 @@ namespace Olam.UI
             StartCoroutine(FadeTitle());
         }
 
+        /// <summary>Клавиши 1/2/3 или отладка: войти в пространство по индексу плашки.</summary>
+        public bool TryEnterSpace(int index)
+        {
+            if (index < 0 || index >= spaces.Length) return false;
+            var space = spaces[index];
+            if (space == null || space.info == null || string.IsNullOrEmpty(space.info.sceneName)) return false;
+            CloseTitle();
+            // сразу включаем порталы, не ждём fade — иначе LoadScene оборвёт корутину
+            if (paused != null)
+            {
+                foreach (var item in paused)
+                    if (item != null) item.enabled = true;
+                paused = null;
+            }
+            OlamLoadingScreen.Show(space.info);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(space.info.sceneName);
+            return true;
+        }
+
+        public int SpaceCount => spaces != null ? spaces.Length : 0;
+
         IEnumerator FadeTitle()
         {
             const float time = 0.5f;
@@ -248,8 +269,14 @@ namespace Olam.UI
             word.characterSpacing = 12f;
             word.text = "OLAM";
             var top = new Vector2(0.5f, 1f);
-            choose = OlamUiKit.Label(root, "Choose", top, top, new Vector2(0f, -44f), new Vector2(1000f, 56f),
-                38f, OlamUiKit.Parchment);
+            choose = OlamUiKit.Label(root, "Choose", top, top, new Vector2(0f, -48f), new Vector2(1100f, 64f),
+                44f, OlamUiKit.Parchment);
+            choose.fontStyle = FontStyles.Bold;
+            choose.characterSpacing = 4f;
+            // подсказка клавиш (пока отлаживаем клики по аркам)
+            OlamUiKit.Label(root, "KeysHint", top, top, new Vector2(0f, -100f), new Vector2(1100f, 36f),
+                22f, OlamUiKit.Alpha(OlamUiKit.Turquoise, 0.85f)).text =
+                "1 — Природа   ·   2 — Тандыр   ·   3 — Топрак-кала";
 
             var bottom = new Vector2(0.5f, 0f);
             var plate = OlamUiKit.Rect(root, "Plate", bottom, bottom, bottom, new Vector2(0f, 40f), new Vector2(1200f, 250f));

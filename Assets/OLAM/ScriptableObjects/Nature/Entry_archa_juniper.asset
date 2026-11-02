@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Tog\u2018 qo\u2018riqchisi. 1000 yilgacha yashaydi! Havo tozalaydi, yonbag\u2018irlarni ushlab turadi."
     en: Guardian of mountains. Lives up to 1000 years! Cleans air and holds slopes against mudflows.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 88b4e703e41013c47bdbd126ce4d9ea1, type: 3}
+  narrationUz: {fileID: 8300000, guid: 15dbd9cd7a63dda45a3408b348f6dbb9, type: 3}
+  narrationEn: {fileID: 8300000, guid: 74a096f17cd2cb043a3e45ed05723f0e, type: 3}
   biome: 2
   category: 0
   status: 0

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -38,8 +39,8 @@ namespace Olam.EditorTools
             BuildBiomeStub("Biome_Adyr", new Color(0.55f, 0.7f, 0.35f), "Адыры · весенний ковер",
                 new[] { "tulip_greigii", "eremurus", "tulip_uzbekistanica" },
                 SpeciesCategory.HerbsFlowers);
-            BuildBiomeStub("Biome_Mountains", new Color(0.35f, 0.5f, 0.32f), "Горы · арча и яблоня",
-                new[] { "archa_juniper", "malus_sieversii" },
+            BuildBiomeStub("Biome_Mountains", new Color(0.35f, 0.5f, 0.32f), "Горы · арча и эфедра",
+                new[] { "archa_juniper", "malus_sieversii", "ephedra" },
                 SpeciesCategory.TreesShrubs);
             BuildBiomeStub("Biome_Tugai", new Color(0.3f, 0.5f, 0.38f), "Тугаи · Амударья",
                 new[] { "turanga", "bukhara_deer" },
@@ -62,65 +63,132 @@ namespace Olam.EditorTools
             var floor = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             floor.name = "Dome_Platform";
             floor.transform.position = new Vector3(0f, 0f, 0f);
-            floor.transform.localScale = new Vector3(8f, 0.15f, 8f);
+            // цилиндр Unity: радиус 0.5 → scale xz 16 ≈ площадка Ø16 м под кольцо порталов
+            floor.transform.localScale = new Vector3(16f, 0.15f, 16f);
             floor.GetComponent<MeshRenderer>().sharedMaterial =
                 CreateMat("Mat_DomeFloor", new Color(0.2f, 0.32f, 0.28f));
 
             var systems = new GameObject("OLAM_Systems");
             systems.AddComponent<Localization>();
 
-            var titleGo = new GameObject("DomeTitle");
-            titleGo.transform.position = new Vector3(0f, 2.6f, 0f);
-            titleGo.transform.localScale = Vector3.one * 0.01f;
-            titleGo.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            var t = MakeTmp(titleGo.transform, "Text", Vector2.zero, 48);
-            t.rectTransform.sizeDelta = new Vector2(1000, 180);
-            t.text = "Купол Природы\nВыбери биом · ЛКМ";
+            // Заголовок купола — в UI/оформлении арок, не огромный TMP в воздухе
 
-            // Полукруг из 5 порталов
-            var biomes = new[]
-            {
-                ("Biome_Desert", "Пустыни\nЧўл", "Cho‘llar", "Deserts", new Color(0.9f, 0.72f, 0.35f), -72f),
-                ("Biome_Adyr", "Адыры\nПредгорья", "Adirlar", "Foothills", new Color(0.85f, 0.35f, 0.45f), -36f),
-                ("Biome_Mountains", "Горы\nТау", "Tog‘lar", "Mountains", new Color(0.35f, 0.55f, 0.35f), 0f),
-                ("ChatkalNightTrail", "Яйлау\nВысокогорья", "Yaylov", "Highlands", new Color(0.7f, 0.82f, 0.95f), 36f),
-                ("Biome_Tugai", "Тугаи\nПойма", "Tugaylar", "Tugai", new Color(0.25f, 0.55f, 0.4f), 72f)
-            };
+            foreach (var def in BiomePortalLayout())
+                CreatePortal(def);
 
-            float radius = 3.2f;
-            foreach (var (sceneName, ru, uz, en, col, angle) in biomes)
-            {
-                float rad = angle * Mathf.Deg2Rad;
-                var pos = new Vector3(Mathf.Sin(rad) * radius, 0.7f, Mathf.Cos(rad) * radius);
-                CreatePortal(new PortalDef
-                {
-                    scene = sceneName,
-                    name = "Portal_" + sceneName,
-                    pos = pos,
-                    color = col,
-                    label = new LText(ru, uz, en)
-                });
-            }
-
-            CreatePortal(new PortalDef
-            {
-                scene = "OlamHub",
-                name = "Portal_ReturnHub",
-                pos = new Vector3(0f, 0.5f, -3.5f),
-                color = new Color(0.3f, 0.75f, 0.55f),
-                label = new LText("← Хаб пространств", "← Markaz", "← Spaces Hub")
-            });
+            CreatePortal(ReturnHubPortalDef());
 
             var cam = Camera.main;
             if (cam != null)
             {
-                cam.transform.position = new Vector3(0f, 2.2f, -5f);
-                cam.transform.LookAt(new Vector3(0f, 1f, 0f));
+                cam.transform.position = DomeViewPosition;
+                cam.transform.LookAt(new Vector3(0f, 1.2f, 2f));
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = new Color(0.45f, 0.65f, 0.75f);
             }
 
             EditorSceneManager.SaveScene(scene, DomePath);
+        }
+
+        /// <summary>
+        /// Радиус кольца и углы: пештак ≈ 3,3 м ширины; при r=3,2 и шаге 36° хорда ≈ 2 м — арки схлопывались.
+        /// r=7 и шаг 40° → хорда ≈ 4,8 м, простенки читаются, подписи не клипаются.
+        /// </summary>
+        const float DomePortalRadius = 7f;
+        static readonly Vector3 DomeViewPosition = new(0f, 2.2f, -6.5f);
+
+        static PortalDef[] BiomePortalLayout()
+        {
+            var biomes = new[]
+            {
+                ("Biome_Desert", "Пустыни\nЧўл", "Cho‘llar", "Deserts", new Color(0.9f, 0.72f, 0.35f), -80f),
+                ("Biome_Adyr", "Адыры\nПредгорья", "Adirlar", "Foothills", new Color(0.85f, 0.35f, 0.45f), -40f),
+                ("Biome_Mountains", "Горы\nТау", "Tog‘lar", "Mountains", new Color(0.35f, 0.55f, 0.35f), 0f),
+                ("ChatkalNightTrail", "Яйлау\nВысокогорья", "Yaylov", "Highlands", new Color(0.7f, 0.82f, 0.95f), 40f),
+                ("Biome_Tugai", "Тугаи\nПойма", "Tugaylar", "Tugai", new Color(0.25f, 0.55f, 0.4f), 80f)
+            };
+            var list = new PortalDef[biomes.Length];
+            for (int i = 0; i < biomes.Length; i++)
+            {
+                var (sceneName, ru, uz, en, col, angle) = biomes[i];
+                float rad = angle * Mathf.Deg2Rad;
+                list[i] = new PortalDef
+                {
+                    scene = sceneName,
+                    name = "Portal_" + sceneName,
+                    pos = new Vector3(Mathf.Sin(rad) * DomePortalRadius, 0.7f, Mathf.Cos(rad) * DomePortalRadius),
+                    color = col,
+                    label = new LText(ru, uz, en)
+                };
+            }
+            return list;
+        }
+
+        static PortalDef ReturnHubPortalDef() => new()
+        {
+            scene = "OlamHub",
+            name = "Portal_ReturnHub",
+            pos = new Vector3(0f, 0.9f, -8.5f),
+            color = new Color(0.3f, 0.75f, 0.55f),
+            label = new LText("← Хаб пространств", "← Markaz", "← Spaces Hub")
+        };
+
+        /// <summary>
+        /// Раздвинуть уже существующие порталы купола без полной пересборки биомов.
+        /// Меню: OLAM → Nature → Upgrade NatureDome; batch: -executeMethod Olam.EditorTools.OlamNatureDomeBuilder.RelayoutDomePortals.
+        /// </summary>
+        [MenuItem("OLAM/Nature/Relayout NatureDome Portals")]
+        public static void RelayoutDomePortals()
+        {
+            var scene = EditorSceneManager.OpenScene(DomePath, OpenSceneMode.Single);
+            foreach (var def in BiomePortalLayout())
+                MoveOrCreatePortal(def);
+            MoveOrCreatePortal(ReturnHubPortalDef());
+
+            var platform = GameObject.Find("Dome_Platform");
+            if (platform != null)
+                platform.transform.localScale = new Vector3(16f, 0.15f, 16f);
+
+            var explorer = GameObject.Find("OLAM_Explorer");
+            if (explorer != null)
+            {
+                var p = explorer.transform.position;
+                explorer.transform.position = new Vector3(DomeViewPosition.x, p.y > 0.01f ? p.y : 0.05f, DomeViewPosition.z);
+            }
+            else
+            {
+                var cam = Camera.main;
+                if (cam != null)
+                {
+                    cam.transform.position = DomeViewPosition;
+                    cam.transform.LookAt(new Vector3(0f, 1.2f, 2f));
+                }
+            }
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, DomePath);
+            // пересоздать пештаки/подписи на новых позициях
+            OlamSceneDressing.UpgradeNatureDomeMenu();
+            Debug.Log($"OLAM NatureDome: порталы на r={DomePortalRadius:0.#} м, шаг 40° — арки разведены.");
+        }
+
+        static void MoveOrCreatePortal(PortalDef def)
+        {
+            var go = GameObject.Find(def.name);
+            if (go == null)
+            {
+                CreatePortal(def);
+                return;
+            }
+            go.transform.position = def.pos;
+            var portal = go.GetComponent<ScenePortal>();
+            if (portal == null) return;
+            var so = new SerializedObject(portal);
+            so.FindProperty("sceneName").stringValue = def.scene;
+            so.FindProperty("label").FindPropertyRelative("ru").stringValue = def.label.ru;
+            so.FindProperty("label").FindPropertyRelative("uz").stringValue = def.label.uz;
+            so.FindProperty("label").FindPropertyRelative("en").stringValue = def.label.en;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static void BuildBiomeStub(string sceneName, Color ground, string title,
@@ -141,6 +209,7 @@ namespace Olam.EditorTools
             systems.AddComponent<Localization>();
             systems.AddComponent<Herbarium>();
             systems.AddComponent<EcoScanner>();
+            systems.AddComponent<GazeScanner>();
             var filter = systems.AddComponent<BiomeCategoryFilter>();
             var filterSo = new SerializedObject(filter);
             filterSo.FindProperty("current").enumValueIndex = (int)defaultFilter;
@@ -160,24 +229,9 @@ namespace Olam.EditorTools
 
             CreateHologramRig();
 
-            // фильтр-кнопки
-            var pad = new GameObject("CategoryPad");
-            pad.transform.position = new Vector3(-1.6f, 1.4f, 0.5f);
-            pad.transform.localScale = Vector3.one * 0.008f;
-            pad.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            MakeFilterButton(pad.transform, "🌳 Деревья", new Vector2(0, 80), () => { });
-            // кнопки через OlamInteractable на 3D-кубиках рядом
-            CreateFilterCube("Filter_Trees", new Vector3(-1.8f, 0.3f, 1.2f), new Color(0.3f, 0.55f, 0.25f), SpeciesCategory.TreesShrubs);
-            CreateFilterCube("Filter_Herbs", new Vector3(-1.8f, 0.3f, 2.0f), new Color(0.75f, 0.35f, 0.45f), SpeciesCategory.HerbsFlowers);
-            CreateFilterCube("Filter_Fauna", new Vector3(-1.8f, 0.3f, 2.8f), new Color(0.55f, 0.4f, 0.25f), SpeciesCategory.Fauna);
+            // фильтр категорий — через BiomeCategoryFilter на OLAM_Systems (без цветных кубов в мире)
 
-            var tip = new GameObject("Tip");
-            tip.transform.position = new Vector3(0f, 2.2f, 2.5f);
-            tip.transform.localScale = Vector3.one * 0.01f;
-            tip.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            var tipT = MakeTmp(tip.transform, "T", Vector2.zero, 36);
-            tipT.rectTransform.sizeDelta = new Vector2(900, 120);
-            tipT.text = title + "\nЭко-сканер: клик по виду · фильтр слева";
+            // Подсказка биома — OlamMissionPanel (OLAM → UI → Clean Floating World Text)
 
             for (int i = 0; i < entryIds.Length; i++)
             {
@@ -193,7 +247,7 @@ namespace Olam.EditorTools
                 name = "Portal_ReturnDome",
                 pos = new Vector3(2.5f, 0.5f, -1.5f),
                 color = new Color(0.3f, 0.7f, 0.55f),
-                label = new LText("← Купол Природы", "← Tabiat gumbazi", "← Nature Dome")
+                label = new LText("← Олам природы", "← Tabiat Olami", "← Olam Nature")
             });
 
             EditorSceneManager.SaveScene(scene, path);
@@ -207,6 +261,7 @@ namespace Olam.EditorTools
             var systems = GameObject.Find("OLAM_Systems");
             if (systems == null) systems = new GameObject("OLAM_Systems");
             if (systems.GetComponent<EcoScanner>() == null) systems.AddComponent<EcoScanner>();
+            if (systems.GetComponent<GazeScanner>() == null) systems.AddComponent<GazeScanner>();
             if (systems.GetComponent<BiomeCategoryFilter>() == null) systems.AddComponent<BiomeCategoryFilter>();
             if (systems.GetComponent<Herbarium>() == null) systems.AddComponent<Herbarium>();
 
@@ -312,6 +367,10 @@ namespace Olam.EditorTools
             var interact = MakeTmp(go.transform, "Interact", new Vector2(0, -170), 24);
             interact.color = new Color(0.7f, 0.95f, 1f);
 
+            var audio = go.AddComponent<AudioSource>();
+            audio.playOnAwake = false;
+            audio.spatialBlend = 0f;
+
             var card = go.AddComponent<HologramCard>();
             var so = new SerializedObject(card);
             so.FindProperty("canvas").objectReferenceValue = canvas;
@@ -320,6 +379,7 @@ namespace Olam.EditorTools
             so.FindProperty("bodyText").objectReferenceValue = body;
             so.FindProperty("powerText").objectReferenceValue = power;
             so.FindProperty("interactText").objectReferenceValue = interact;
+            so.FindProperty("audioSource").objectReferenceValue = audio;
             so.ApplyModifiedPropertiesWithoutUndo();
             canvas.enabled = false;
         }
@@ -349,6 +409,26 @@ namespace Olam.EditorTools
             so.FindProperty("label").FindPropertyRelative("uz").stringValue = def.label.uz;
             so.FindProperty("label").FindPropertyRelative("en").stringValue = def.label.en;
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Windows player → Builds/Windows/OLAM.exe. Batch: -executeMethod Olam.EditorTools.OlamNatureDomeBuilder.BuildWindowsPlayer.</summary>
+        [MenuItem("OLAM/Build Windows Player")]
+        public static void BuildWindowsPlayer()
+        {
+            RegisterBuild();
+            Directory.CreateDirectory("Builds/Windows");
+            var scenes = EditorBuildSettings.scenes;
+            var paths = new List<string>();
+            foreach (var s in scenes)
+                if (s.enabled && !string.IsNullOrEmpty(s.path)) paths.Add(s.path);
+            var report = BuildPipeline.BuildPlayer(
+                paths.ToArray(),
+                "Builds/Windows/OLAM.exe",
+                BuildTarget.StandaloneWindows64,
+                BuildOptions.None);
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+                throw new System.Exception("OLAM Windows build failed: " + report.summary.result);
+            Debug.Log("OLAM: Windows player → Builds/Windows/OLAM.exe");
         }
 
         static void RegisterBuild()

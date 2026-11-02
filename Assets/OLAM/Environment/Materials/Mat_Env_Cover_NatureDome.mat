@@ -40,11 +40,11 @@ Material:
     m_TexEnvs:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: c1134323dcd7dc6429d4941d6b22e017, type: 3}
-        m_Scale: {x: 0.26439807, y: 0.40229362}
+        m_Scale: {x: 0.5311465, y: 0.5311465}
         m_Offset: {x: 0.4, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: c1134323dcd7dc6429d4941d6b22e017, type: 3}
-        m_Scale: {x: 0.26439807, y: 0.40229362}
+        m_Scale: {x: 0.5311465, y: 0.5311465}
         m_Offset: {x: 0.4, y: 0}
     m_Ints: []
     m_Floats:

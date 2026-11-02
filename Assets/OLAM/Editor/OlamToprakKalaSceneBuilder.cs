@@ -179,14 +179,7 @@ namespace Olam.EditorTools
             ruinsRoot.SetActive(true);
             reconRoot.SetActive(false);
 
-            // Подсказка
-            var tip = new GameObject("LearningTip");
-            tip.transform.position = new Vector3(0f, 2.1f, 0f);
-            tip.transform.localScale = Vector3.one * 0.01f;
-            tip.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            var tipText = MakeTmp(tip.transform, "Text", Vector2.zero, 38);
-            tipText.rectTransform.sizeDelta = new Vector2(950, 130);
-            tipText.text = "OLAM · Топрак-Кала\nЛКМ — взять деталь → отпустить у синего гнезда\nЖёлтый цилиндр — руины ↔ реконструкция";
+            // Подсказки — в OlamMissionPanel (не мировой TMP в воздухе)
 
             var cam = Camera.main;
             if (cam != null)

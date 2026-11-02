@@ -19,6 +19,8 @@ namespace Olam.Nature
         OlamInteractable interactable;
         bool scanned;
         AudioSource audioSource;
+        bool scanHighlighted;
+        readonly System.Collections.Generic.List<(Renderer r, Color baseCol)> highlightCache = new();
 
         public EncyclopediaEntry Entry => entry;
         public SpeciesCategory Category => entry != null ? entry.Category : SpeciesCategory.HerbsFlowers;
@@ -62,8 +64,14 @@ namespace Olam.Nature
                 else AudioSource.PlayClipAtPoint(scanSound, transform.position);
             }
 
+            // только HUD-карточка сканера (InfoPanel — для табличек/следов, без дубля)
+            if (HologramCard.Instance == null)
+            {
+                var card = FindFirstObjectByType<HologramCard>(FindObjectsInactive.Include);
+                if (card != null) card.gameObject.SetActive(true);
+                else new GameObject("HologramCard").AddComponent<HologramCard>();
+            }
             HologramCard.Instance?.Show(entry, this);
-            InfoPanel.Instance?.Show(entry);
         }
 
         public void TriggerInteractAction()
@@ -77,13 +85,65 @@ namespace Olam.Nature
                 highlightBeacon.SetActive(on);
             else if (on)
             {
-                // простой fallback: лёгкий emissive tint через цвет
                 var r = GetComponentInChildren<Renderer>();
                 if (r != null && r.material != null && r.material.HasProperty("_BaseColor"))
                 {
                     var c = r.material.GetColor("_BaseColor");
                     r.material.SetColor("_BaseColor", Color.Lerp(c, Color.yellow, 0.35f));
                 }
+            }
+        }
+
+        /// <summary>Подсветка визора (Focus): бирюзовый tint без смены sharedMaterial.</summary>
+        public void SetScanHighlight(bool on)
+        {
+            if (highlightBeacon != null)
+                highlightBeacon.SetActive(on);
+
+            if (on)
+            {
+                if (scanHighlighted) return;
+                scanHighlighted = true;
+                highlightCache.Clear();
+                var mpb = new MaterialPropertyBlock();
+                var tint = new Color(0.35f, 0.95f, 1f, 1f);
+                foreach (var r in GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r == null || r is ParticleSystemRenderer) continue;
+                    if (r.gameObject.name.Contains("Beacon")) continue;
+                    Color baseCol = Color.white;
+                    var mat = r.sharedMaterial;
+                    if (mat != null && mat.HasProperty("_BaseColor"))
+                        baseCol = mat.GetColor("_BaseColor");
+                    else if (mat != null && mat.HasProperty("_Color"))
+                        baseCol = mat.GetColor("_Color");
+                    highlightCache.Add((r, baseCol));
+                    var mixed = Color.Lerp(baseCol, tint, 0.45f);
+                    mpb.Clear();
+                    if (mat != null && mat.HasProperty("_BaseColor"))
+                        mpb.SetColor("_BaseColor", mixed);
+                    else
+                        mpb.SetColor("_Color", mixed);
+                    r.SetPropertyBlock(mpb);
+                }
+            }
+            else
+            {
+                if (!scanHighlighted && highlightCache.Count == 0) return;
+                scanHighlighted = false;
+                var mpb = new MaterialPropertyBlock();
+                foreach (var (r, baseCol) in highlightCache)
+                {
+                    if (r == null) continue;
+                    mpb.Clear();
+                    var mat = r.sharedMaterial;
+                    if (mat != null && mat.HasProperty("_BaseColor"))
+                        mpb.SetColor("_BaseColor", baseCol);
+                    else
+                        mpb.SetColor("_Color", baseCol);
+                    r.SetPropertyBlock(mpb);
+                }
+                highlightCache.Clear();
             }
         }
     }

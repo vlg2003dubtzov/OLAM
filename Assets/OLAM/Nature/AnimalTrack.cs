@@ -63,6 +63,7 @@ namespace Olam.Nature
             if (meshRenderer != null)
                 meshRenderer.material.color = foundColor;
             if (entry != null) InfoPanel.Instance?.Show(entry);
+            else OlamGuideVoice.Instance?.SpeakCue("track_found");
             onFound?.Invoke();
             foundCallback?.Invoke();
         }

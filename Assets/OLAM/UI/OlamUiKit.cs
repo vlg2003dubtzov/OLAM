@@ -83,17 +83,34 @@ namespace Olam.UI
             return image;
         }
 
+        static TMP_FontAsset uiFont;
+
+        /// <summary>Чёткий кириллический UI-шрифт (не размытый LiberationSans по умолчанию).</summary>
+        public static TMP_FontAsset UiFont
+        {
+            get
+            {
+                if (uiFont != null) return uiFont;
+                uiFont = Resources.Load<TMP_FontAsset>("Fonts/OLAM_UI_SDF");
+                if (uiFont == null) uiFont = TMP_Settings.defaultFontAsset;
+                return uiFont;
+            }
+        }
+
         public static TMP_Text Label(Transform parent, string name, Vector2 anchor, Vector2 pivot, Vector2 position,
             Vector2 size, float fontSize, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
             var rt = Rect(parent, name, anchor, anchor, pivot, position, size);
             var text = rt.gameObject.AddComponent<TextMeshProUGUI>();
+            if (UiFont != null) text.font = UiFont;
             text.fontSize = fontSize;
             text.color = color;
             text.alignment = align;
             text.textWrappingMode = TextWrappingModes.Normal;
             text.overflowMode = TextOverflowModes.Overflow;
             text.raycastTarget = false;
+            text.extraPadding = true;
+            text.isOrthographic = true;
             return text;
         }
 

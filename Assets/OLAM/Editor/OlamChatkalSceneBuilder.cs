@@ -66,7 +66,7 @@ namespace Olam.EditorTools
             var goals = qso.FindProperty("goals");
             goals.arraySize = 2;
             SetGoal(goals.GetArrayElementAtIndex(0), "find_tracks", "Найди следы", "Izlarni top", "Find the tracks", 4);
-            SetGoal(goals.GetArrayElementAtIndex(1), "spot_animal", "Увидь барса", "Qoplonni ko‘r", "Spot the snow leopard", 1);
+            SetGoal(goals.GetArrayElementAtIndex(1), "spot_animal", "Увидь ирбиса", "Irbusni ko‘r", "Spot the irbis", 1);
             qso.ApplyModifiedPropertiesWithoutUndo();
 
             // InfoPanel
@@ -156,15 +156,7 @@ namespace Olam.EditorTools
                 tracksProp.GetArrayElementAtIndex(i).objectReferenceValue = tracks[i];
             trailSo.ApplyModifiedPropertiesWithoutUndo();
 
-            // Подсказка
-            var tip = new GameObject("LearningTip");
-            tip.transform.position = new Vector3(0f, 2.0f, 0.5f);
-            tip.transform.localScale = Vector3.one * 0.01f;
-            var tipCanvas = tip.AddComponent<Canvas>();
-            tipCanvas.renderMode = RenderMode.WorldSpace;
-            var tipText = MakeTmp(tip.transform, "Text", Vector2.zero, 40);
-            tipText.rectTransform.sizeDelta = new Vector2(900, 140);
-            tipText.text = "OLAM · Чаткал, ночь\nF — фонарик  ·  наведи свет на след  ·  ЛКМ — осмотреть";
+            // Подсказки — в OlamMissionPanel / FieldNotebook HUD (не мировой TMP в воздухе)
 
             var cam = Camera.main;
             if (cam != null)

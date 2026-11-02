@@ -54,6 +54,8 @@ namespace Olam.Nature
         {
             if (grassMaterial == null || _matrices == null || _matrices.Length == 0 || _blade == null)
                 return;
+            if (!SystemInfo.supportsInstancing)
+                return;
             Graphics.DrawMeshInstanced(_blade, 0, grassMaterial, _matrices, _matrices.Length, _mpb,
                 UnityEngine.Rendering.ShadowCastingMode.Off, false, gameObject.layer);
         }

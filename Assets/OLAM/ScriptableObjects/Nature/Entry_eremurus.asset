@@ -14,25 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Olam.Core.EncyclopediaEntry
   id: eremurus
   title:
-    ru: "\u042D\u0440\u0435\u043C\u0443\u0440\u0443\u0441 \u043C\u043E\u0449\u043D\u044B\u0439"
+    ru: Эремурус мощный
     uz: Kuchli shiryash
     en: Foxtail lily
   scientificName: Eremurus robustus
   description:
-    ru: "\u0413\u043E\u0440\u043D\u0430\u044F \u0441\u0432\u0435\u0447\u0430 \u0434\u043E 2 \u043C! \u0426\u0432\u0435\u0442\u043A\u0438 \u0440\u0430\u0441\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u0441\u043D\u0438\u0437\u0443 \u0432\u0432\u0435\u0440\u0445. \u0418\u0437 \u043A\u043E\u0440\u043D\u0435\u0439 \u0434\u0435\u043B\u0430\u043B\u0438 \u043F\u0440\u0438\u0440\u043E\u0434\u043D\u044B\u0439 \u043A\u043B\u0435\u0439."
-    uz: "Tog\u2018 shamchirog\u2018i 2 m gacha! Gullari pastdan yuqoriga ochiladi."
-    en: Mountain torch up to 2 m! Flowers open from bottom to top. Roots once made natural glue.
+    ru: Горная свеча адыров до 2 м — ширяш. Цветки раскрываются снизу вверх. Из корней когда-то варили клей; из-за сбора вид в Красной книге — только фото-скан.
+    uz: Adirlar tog‘ shamchirog‘i 2 m gacha — shiryash. Gullari pastdan yuqoriga ochiladi. Ildizidan elim qilishgan; Qizil kitobda — faqat foto-skan.
+    en: Foothill mountain torch up to 2 m — shiryash. Flowers open bottom to top. Roots once made glue; Red Book — photo-scan only.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 9456ac4267ac57a4c9a2e962d751a380, type: 3}
+  narrationUz: {fileID: 8300000, guid: 9f115b1bb60ec704f8e437e85540db44, type: 3}
+  narrationEn: {fileID: 8300000, guid: 10ee6abf86f474044a330857fc0ec743, type: 3}
   biome: 1
   category: 1
-  status: 0
+  status: 1
   powerFact:
-    ru: "\u041F\u0447\u0451\u043B\u044B \u043A\u0440\u0443\u0436\u0430\u0442 \u0443 \u0441\u043E\u0446\u0432\u0435\u0442\u0438\u044F."
-    uz: Asalarilar atrofida aylanadi.
-    en: Bees circle the spike.
+    ru: Пчёлы кружат у соцветия — не рвите свечу!
+    uz: Asalarilar atrofida aylanadi — shamni uzmang!
+    en: Bees circle the spike — never pick the torch!
   interactHint:
-    ru: "\u041F\u043E\u0437\u0432\u0430\u0442\u044C \u043F\u0447\u0451\u043B"
-    uz: Asalarilarni chaqir
-    en: Call bees
-  interactActionId: bees
+    ru: Только фото-скан
+    uz: Faqat foto-skan
+    en: Photo-scan only
+  interactActionId: photo_only

@@ -60,3 +60,13 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Ролик-трейлер Cursor: видео, музыка, кадры и фото команды (личные данные) — на диске, не в репозитории
+/Tools/OLAM_film/
+
+# Исходные текстуры EXR (PolyHaven, скачиваются заново) и временные папки обработки Rodin
+/Incoming/
+
+# Отбракованные модели Rodin
+/Assets/OLAM/Models/Rodin/Rejected/
+/Assets/OLAM/Models/Rodin/Rejected.meta

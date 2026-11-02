@@ -19,11 +19,13 @@ namespace Olam.Nature
         void Awake()
         {
             if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
+                Destroy(Instance); // сцена биома — новый фильтр; не Destroy(gameObject) хаба
             Instance = this;
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         void Start() => RefreshList();

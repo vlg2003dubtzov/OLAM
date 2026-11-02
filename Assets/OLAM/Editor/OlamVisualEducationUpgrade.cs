@@ -136,14 +136,10 @@ namespace Olam.EditorTools
                     r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/OLAM/Materials/Mat_ChatkalSoil.mat");
             }
 
-            // обновить подсказку
+            // мировой LearningTip убран — подсказки в OlamMissionPanel / FieldNotebook HUD
             var tip = GameObject.Find("LearningTip");
             if (tip != null)
-            {
-                var tmp = tip.GetComponentInChildren<TextMeshProUGUI>();
-                if (tmp != null)
-                    tmp.text = "OLAM · Чаткал — полевой урок\nF фонарик · найди 3 растения + следы барса\nСмотри дневник слева";
-            }
+                tip.SetActive(false);
 
             EditorSceneManager.SaveScene(scene);
         }
@@ -175,14 +171,7 @@ namespace Olam.EditorTools
             WireBool(disc, "requireFlashlight", needLight);
             SetString(disc, "notebookId", entry.Id);
 
-            var label = new GameObject("Hint");
-            label.transform.SetParent(go.transform, false);
-            label.transform.localPosition = new Vector3(0f, 1.2f, 0f);
-            label.transform.localScale = Vector3.one * 0.02f;
-            label.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            var t = MakeTmp(label.transform, "T", Vector2.zero, 28);
-            t.text = "?";
-            t.color = new Color(1f, 0.95f, 0.5f);
+            // без «?» в воздухе — подсказка в панели миссии / дневнике
         }
 
         static void CreateMaterials()

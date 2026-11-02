@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Qaroqchi o\u2018simlik! Saksovul ildizidan suv oladi. Yilda bir marta shamdek gullaydi."
     en: A pirate plant! It steals water from saxaul roots. Blooms once a year like a bright torch.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 673b3d5103425c44e92b8d0693a6ddac, type: 3}
+  narrationUz: {fileID: 8300000, guid: 0649c824f12b4bb4195ef44eaced4ee2, type: 3}
+  narrationEn: {fileID: 8300000, guid: 1c23fa4864372c145a076554a9f7d6cb, type: 3}
   biome: 0
   category: 1
   status: 0

@@ -234,10 +234,14 @@ namespace Olam.EditorTools
 
             var bowl = new GameObject("WaterBowl") { layer = IgnoreRaycast };
             bowl.transform.position = new Vector3(1.3f, 0.7f, 0.75f);
-            Part(PrimitiveType.Cylinder, "Dish", bowl.transform, new Vector3(0f, 0.035f, 0f), new Vector3(0.26f, 0.035f, 0.26f),
-                CreateUrpLit("Mat_ClayDish", new Color(0.62f, 0.36f, 0.22f)));
-            Part(PrimitiveType.Cylinder, "Water", bowl.transform, new Vector3(0f, 0.04f, 0f), new Vector3(0.22f, 0.036f, 0.22f),
-                CreateUrpLit("Mat_Water", new Color(0.3f, 0.55f, 0.85f)));
+            // глиняная миска с водой — модель Rodin (extra4, 0,3 м); пока её нет — примитивы
+            if (RodinVisual("water_bowl_main", bowl.transform, Vector3.one) == null)
+            {
+                Part(PrimitiveType.Cylinder, "Dish", bowl.transform, new Vector3(0f, 0.035f, 0f), new Vector3(0.26f, 0.035f, 0.26f),
+                    CreateUrpLit("Mat_ClayDish", new Color(0.62f, 0.36f, 0.22f)));
+                Part(PrimitiveType.Cylinder, "Water", bowl.transform, new Vector3(0f, 0.04f, 0f), new Vector3(0.22f, 0.036f, 0.22f),
+                    CreateUrpLit("Mat_Water", new Color(0.3f, 0.55f, 0.85f)));
+            }
             var bowlCol = bowl.AddComponent<BoxCollider>();
             bowlCol.isTrigger = true;
             bowlCol.center = new Vector3(0f, 0.1f, 0f);
@@ -258,37 +262,73 @@ namespace Olam.EditorTools
             SetBool(chekich.AddComponent<OlamInteractable>(), "grabbable", true);
             SetKind(chekich.AddComponent<KitchenItem>(), KitchenItem.Kind.Chekich, true);
 
-            // подушка пекаря — на неё кладут тесто и ею прижимают его к стенке (модель — потом из Rodin)
-            var cushionGo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            cushionGo.name = "BakerCushion";
-            cushionGo.transform.position = new Vector3(0.82f, 0.745f, 0.33f);
-            cushionGo.transform.localScale = new Vector3(0.32f, 0.09f, 0.32f);
-            Object.DestroyImmediate(cushionGo.GetComponent<Collider>());
-            cushionGo.AddComponent<BoxCollider>();
-            cushionGo.GetComponent<MeshRenderer>().sharedMaterial =
-                CreateUrpLit("Mat_Cushion", new Color(0.55f, 0.16f, 0.12f));
+            // подушка пекаря (рапида) — на неё кладут тесто и ею прижимают его к стенке. Модель Rodin: купол снизу,
+            // стёганая спинка с ручками сверху; тесто ложится на спинку. У Rodin она вдвое толще настоящей — приплюснута
+            var cushionGo = new GameObject("BakerCushion");
+            cushionGo.transform.position = new Vector3(0.82f, 0.7f, 0.33f);
+            var cushionModel = RodinVisual("baker_cushion_main", cushionGo.transform, new Vector3(1f, 0.55f, 1f));
+            float cushionTop;
+            if (cushionModel != null)
+            {
+                cushionTop = SurfaceY(cushionModel, cushionGo.transform.position, 0.79f) - 0.7f;   // спинка, а не ручки
+                FitBox(cushionGo);
+            }
+            else
+            {
+                Part(PrimitiveType.Sphere, "Model", cushionGo.transform, new Vector3(0f, 0.045f, 0f), new Vector3(0.32f, 0.09f, 0.32f),
+                    CreateUrpLit("Mat_Cushion", new Color(0.55f, 0.16f, 0.12f)));
+                var cushionCol = cushionGo.AddComponent<BoxCollider>();
+                cushionCol.center = new Vector3(0f, 0.045f, 0f);
+                cushionCol.size = new Vector3(0.32f, 0.09f, 0.32f);
+                cushionTop = 0.09f;
+            }
             cushionGo.AddComponent<Rigidbody>().mass = 0.3f;
             SetBool(cushionGo.AddComponent<OlamInteractable>(), "grabbable", true);
             SetKind(cushionGo.AddComponent<KitchenItem>(), KitchenItem.Kind.Cushion, true);
             var seat = new GameObject("Seat");
             seat.transform.SetParent(cushionGo.transform, false);
-            seat.transform.localPosition = new Vector3(0f, 0.62f, 0f);
+            seat.transform.localPosition = new Vector3(0f, cushionTop + 0.01f, 0f);   // середина теста толщиной 2 см
             Wire(cushionGo.AddComponent<BakerCushion>(), "seat", seat.transform);
 
-            // ---------- дастархан: стол со скатертью и стопкой лепёшек ----------
-            Box("NonTable", null, new Vector3(2.05f, 0.35f, 1.35f), new Vector3(0.8f, 0.7f, 0.6f), tableMat, true);
-            Box("Dastarkhan", null, new Vector3(2.05f, 0.705f, 1.35f), new Vector3(0.78f, 0.01f, 0.58f),
-                CreateUrpLit("Mat_Dastarkhan", new Color(0.62f, 0.16f, 0.13f)), false);
-            PlaceRodin("non_stack_non_stack", null, new Vector3(2.05f, 0.71f, 1.35f), 0f, 1f);
+            // ---------- дастархан: низкий столик со скатертью, чайником и пиалами (модель Rodin) на топчане ----------
+            // топчан — деревянный помост, на нём во дворе и накрывают; без него низкий столик за столом пекаря не видно с камеры.
+            // Стопка лепёшек — на свободном месте скатерти ближе к камере; без модели — прежний стол из коробок
+            var tableCentre = new Vector3(2.05f, 0.42f, 1.35f);
+            var dastarkhan = PlaceRodin("kitchen_dastarkhan_main", null, tableCentre, -20f, 1f);
+            if (dastarkhan != null)
+                Box("Tapchan", null, new Vector3(2.05f, 0.21f, 1.35f), new Vector3(1.2f, 0.42f, 1.05f), tableMat, true);
+            Vector3 breadAt, serveCentre, serveSize;
+            if (dastarkhan != null)
+            {
+                foreach (var c in dastarkhan.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+                breadAt = FreeSpotOnCloth(dastarkhan, tableCentre);
+                var top = RendererBounds(dastarkhan);
+                serveCentre = new Vector3(tableCentre.x, breadAt.y + 0.24f, tableCentre.z);
+                serveSize = new Vector3(top.size.x, 0.5f, top.size.z);
+            }
+            else
+            {
+                Box("NonTable", null, new Vector3(2.05f, 0.35f, 1.35f), new Vector3(0.8f, 0.7f, 0.6f), tableMat, true);
+                Box("Dastarkhan", null, new Vector3(2.05f, 0.705f, 1.35f), new Vector3(0.78f, 0.01f, 0.58f),
+                    CreateUrpLit("Mat_Dastarkhan", new Color(0.62f, 0.16f, 0.13f)), false);
+                breadAt = new Vector3(2.05f, 0.71f, 1.35f);
+                serveCentre = new Vector3(2.05f, 0.95f, 1.35f);
+                serveSize = new Vector3(0.8f, 0.5f, 0.6f);
+            }
+            PlaceRodin("non_stack_non_stack", null, breadAt, 0f, 1f);
             var serve = new GameObject("ServeZone") { layer = IgnoreRaycast };
-            serve.transform.position = new Vector3(2.05f, 0.95f, 1.35f);
+            serve.transform.position = serveCentre;
             var serveCol = serve.AddComponent<BoxCollider>();
             serveCol.isTrigger = true;
-            serveCol.size = new Vector3(0.8f, 0.5f, 0.6f);
+            serveCol.size = serveSize;
             var serveSeat = new GameObject("Seat");
             serveSeat.transform.SetParent(serve.transform, false);
-            serveSeat.transform.position = new Vector3(2.05f, 0.912f, 1.35f);
+            serveSeat.transform.position = breadAt + Vector3.up * 0.202f;   // поверх стопки
             Wire(serve.AddComponent<ServeZone>(), "seat", serveSeat.transform);
+
+            // ---------- двор кухни: глиняная печка и бочка (Rodin) — окружение, в шагах миссии не участвуют ----------
+            PlaceRodin("kitchen_clay_stove_main", null, new Vector3(-2.35f, 0f, 2.3f), 25f, 1f);
+            PlaceRodin("kitchen_barrel_main", null, new Vector3(-1.6f, 0f, 2.9f), 0f, 1f);
 
             // ---------- камера: общий план, по клику на тандыр — сверху в устье ----------
             var cam = Camera.main;
@@ -625,6 +665,86 @@ namespace Olam.EditorTools
             go.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
             go.transform.localScale = Vector3.one * scale;
             return go;
+        }
+
+        /// <summary>
+        /// Модель Rodin как видимая часть предмета миссии: дочерний объект без своих коллайдеров (клики ловит и толкается
+        /// сам предмет), на слое предмета. Пока префаба нет — null, и сборщик ставит примитивы.
+        /// </summary>
+        static GameObject RodinVisual(string name, Transform parent, Vector3 scale)
+        {
+            var go = PlaceRodin(name, parent, Vector3.zero, 0f, 1f);
+            if (go == null) return null;
+            go.transform.localScale = scale;
+            foreach (var c in go.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            foreach (var t in go.GetComponentsInChildren<Transform>()) t.gameObject.layer = parent.gameObject.layer;
+            return go;
+        }
+
+        static Bounds RendererBounds(GameObject go)
+        {
+            var renderers = go.GetComponentsInChildren<Renderer>();
+            var b = renderers.Length > 0 ? renderers[0].bounds : new Bounds(go.transform.position, Vector3.zero);
+            foreach (var r in renderers) b.Encapsulate(r.bounds);
+            return b;
+        }
+
+        /// <summary>BoxCollider по габаритам видимых частей; у предмета нет поворота и масштаба.</summary>
+        static void FitBox(GameObject go)
+        {
+            var b = RendererBounds(go);
+            var box = go.AddComponent<BoxCollider>();
+            box.center = b.center - go.transform.position;
+            box.size = b.size;
+        }
+
+        /// <summary>Высота поверхности модели под точкой: луч сверху по временным MeshCollider самой модели.</summary>
+        static float SurfaceY(GameObject model, Vector3 at, float fallback)
+        {
+            var b = RendererBounds(model);
+            var temp = new System.Collections.Generic.List<MeshCollider>();
+            foreach (var mf in model.GetComponentsInChildren<MeshFilter>())
+            {
+                var mc = mf.gameObject.AddComponent<MeshCollider>();
+                mc.sharedMesh = mf.sharedMesh;
+                temp.Add(mc);
+            }
+            Physics.SyncTransforms();
+            float y = fallback;
+            foreach (var hit in Physics.RaycastAll(new Vector3(at.x, b.max.y + 0.5f, at.z), Vector3.down, b.size.y + 1f))
+                if (temp.Contains(hit.collider as MeshCollider) && (y == fallback || hit.point.y > y)) y = hit.point.y;
+            foreach (var mc in temp) Object.DestroyImmediate(mc);
+            return y;
+        }
+
+        /// <summary>
+        /// Свободное место на скатерти: по кругу на середине радиуса луч попадает в саму скатерть, а не в чайник, пиалы
+        /// или фрукты, и соседние точки тоже свободны; из таких — ближайшая к камере (камера смотрит вдоль +z).
+        /// </summary>
+        static Vector3 FreeSpotOnCloth(GameObject table, Vector3 centre)
+        {
+            var b = RendererBounds(table);
+            float r = Mathf.Min(b.extents.x, b.extents.z) * 0.5f;
+            const int n = 16;
+            var heights = new float[n];
+            var points = new Vector3[n];
+            float cloth = float.MaxValue;
+            for (int i = 0; i < n; i++)
+            {
+                float a = i * Mathf.PI * 2f / n;
+                points[i] = centre + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * r;
+                heights[i] = SurfaceY(table, points[i], float.MaxValue);
+                cloth = Mathf.Min(cloth, heights[i]);
+            }
+            int best = -1;
+            for (int i = 0; i < n; i++)
+            {
+                bool free = true;
+                for (int k = -1; k <= 1; k++) free &= heights[(i + k + n) % n] < cloth + 0.012f;
+                if (free && (best < 0 || points[i].z < points[best].z)) best = i;
+            }
+            var spot = best >= 0 ? points[best] : centre;
+            return new Vector3(spot.x, best >= 0 ? cloth : b.max.y, spot.z);
         }
 
         static GameObject Find(UnityEngine.SceneManagement.Scene scene, string name)

@@ -23,4 +23,18 @@ MonoBehaviour:
     uz: "Qurg\u2018oqchilikka chidamli buta. Barglarisiz bo\u2018g\u2018imli poyalar \u2014 qurg\u2018oq iqlimga moslashuv."
     en: Drought-tolerant shrub of rocky slopes. Jointed leafless stems show arid adaptation.
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: 1ac9207ed42921d4d8f4cd51c56ca1fc, type: 3}
+  narrationUz: {fileID: 8300000, guid: 51b61c3e3a1a95d41838657bc291f8f7, type: 3}
+  narrationEn: {fileID: 8300000, guid: 2a7207b362c0e494b8b7e4843f9b857e, type: 3}
+  biome: 0
+  category: 1
+  status: 0
+  powerFact:
+    ru: 
+    uz: 
+    en: 
+  interactHint:
+    ru: 
+    uz: 
+    en: 
+  interactActionId: 

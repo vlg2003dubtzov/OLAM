@@ -23,7 +23,9 @@ MonoBehaviour:
     uz: "Yashirinish ustasi. Og\u2018zidagi \xABquloqlarni\xBB ochadi, 2 soniyada qumga sho\u2018ng\u2018iydi!"
     en: "Camouflage master. Flashes mouth \u201Cears\u201D, then buries itself in sand in 2 seconds!"
   image: {fileID: 0}
-  narration: {fileID: 0}
+  narrationRu: {fileID: 8300000, guid: dd2f797605d55a04c8d521dc555094f3, type: 3}
+  narrationUz: {fileID: 8300000, guid: b3e5497cc0e66a74bb3c26e65f673537, type: 3}
+  narrationEn: {fileID: 8300000, guid: f0de0f8d4bf8e6b4ea26a7bf40b0f534, type: 3}
   biome: 0
   category: 2
   status: 0

@@ -18,11 +18,13 @@ namespace Olam.Nature
         void Awake()
         {
             if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
+                Destroy(Instance); // не Destroy(gameObject) — иначе сносился весь OLAM_Systems
             Instance = this;
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void Scan(ScannableOrganism organism)

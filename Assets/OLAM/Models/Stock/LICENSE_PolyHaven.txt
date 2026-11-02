@@ -1,0 +1,4 @@
+Models from Poly Haven (https://polyhaven.com), license CC0 1.0 (public domain).
+- WoodenTable_01 → kitchen_prep_table
+- chinese_tea_table → kitchen_dastarkhan_table
+- dead_tree_trunk → kitchen_firewood (scaled as log)

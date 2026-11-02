@@ -41,9 +41,16 @@ namespace Olam.Core
 
             if (mouse.leftButton.wasPressedThisFrame)
             {
-                var ray = cam.ScreenPointToRay(mouse.position.ReadValue());
-                if (Physics.Raycast(ray, out var hit, 50f) && hit.collider.transform.IsChildOf(transform))
+                // при захвате курсора (WASD-обзор) клик — из центра экрана, иначе с позиции мыши
+                var ray = Cursor.lockState == CursorLockMode.Locked
+                    ? cam.ViewportPointToRay(new Vector2(0.5f, 0.5f))
+                    : cam.ScreenPointToRay(mouse.position.ReadValue());
+                // 80 м: хаб смотрит на арки с ~8 м; RaycastAll — не дать декору перехватить клик.
+                var hits = Physics.RaycastAll(ray, 80f);
+                System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+                foreach (var hit in hits)
                 {
+                    if (!hit.collider.transform.IsChildOf(transform)) continue;
                     NotifySelected();
                     if (grabbable && rb != null)
                     {
@@ -51,6 +58,7 @@ namespace Olam.Core
                         holdDistance = hit.distance;
                         rb.isKinematic = true;
                     }
+                    break;
                 }
             }
 

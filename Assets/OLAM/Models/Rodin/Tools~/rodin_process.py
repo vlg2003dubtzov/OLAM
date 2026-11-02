@@ -69,6 +69,191 @@ SETS = {
                   ('lie', (0.13, -0.11, 0.87), 20000),
                   (None, (-0.33, -0.03, 0.32), 0), (None, (-0.38, -0.01, 0.40), 0)],
     },
+    'toprak_ruins': {
+        # руины из сырцового кирпича на песчаных холмиках: длинная стена с проломом, торец стены, столб
+        'src': 'OLAM_extra5_38.5MB.glb', 'tex': 2048,
+        # масштаб — под раскладку сцены ToprakKala: длинная стена 2,2 м, как куб Ruin_Wall_L;
+        # один множитель на весь набор, чтобы кирпичи у частей совпадали
+        'scale': ('part_width', 'wall_long', 2.2),
+        'parts': [('wall_long', (-0.38, 0.59, 0.00), 8000), ('wall_end', (0.60, 0.59, 0.00), 6000),
+                  ('pillar', (0.55, -0.05, 0.00), 4000)],
+    },
+    # --- batch 2026-10-30 (Cursor, лимиты Claude): одиночные листы Rodin ---
+    'toprak_ruin_breach': {
+        'src': 'OLAM_toprak_ruin_breach.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 1.8),
+        'parts': [('main', None, 10000)],
+    },
+    'eremurus_yellow': {
+        'src': 'OLAM_eremurus_yellow.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 1.5),
+        'parts': [('main', None, 12000)],
+    },
+    'toadhead_agama': {
+        # ушастая круглоголовка — batch_16. Файл, который в пакете назвали OLAM_toadhead_agama.glb, оказался вараном
+        # (он теперь OLAM_desert_monitor.glb). У круглоголовок длина с хвостом 7–23 см, ушастая — самая крупная (БСЭ)
+        'src': '_batch_2026-10-30/batch_16_7B3C7A6D.glb', 'tex': 1024,
+        'scale': ('part_width', 'main', 0.22),
+        'parts': [('main', None, 8000)],
+    },
+    'desert_monitor': {
+        # серый варан: длина до 1,3 м (БСЭ). Отдельный кусок перед мордой — раздвоенный язык в полметра, он выброшен
+        'src': 'OLAM_desert_monitor.glb', 'tex': 2048, 'inside_main_only': True,
+        'scale': ('part_width', 'main', 1.3),
+        'parts': [('main', None, 15000)],
+    },
+    'juzgun': {
+        'src': 'OLAM_juzgun.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 1.2),
+        'parts': [('main', None, 18000)],
+    },
+    'archa_juniper_young': {
+        'src': 'OLAM_archa_juniper_young.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 1.8),
+        'parts': [('main', None, 10000)],
+    },
+    'eremurus_pink': {
+        'src': 'OLAM_eremurus_pink.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 1.6),
+        'parts': [('main', None, 12000)],
+    },
+    'tulip_uzbekistanica': {
+        'src': 'OLAM_tulip_uzbekistanica.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.35),
+        'parts': [('main', None, 12000)],
+    },
+    'malus_sieversii': {
+        'src': 'OLAM_malus_sieversii.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 4.0),
+        'parts': [('main', None, 25000)],
+    },
+    'turanga': {
+        'src': 'OLAM_turanga.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 8.0),
+        'parts': [('main', None, 30000)],
+    },
+    'bukhara_deer': {
+        # олень с рогами: по высоте 1,3 м (как было) он вдвое меньше настоящего. У благородного оленя холка
+        # около 1,2 м (БСЭ); по длине модели 2,1 м холка выходит ≈ 1,15 м, с рогами — около 2 м
+        'src': 'OLAM_bukhara_deer.glb', 'tex': 2048,
+        'scale': ('part_width', 'main', 2.1),
+        'parts': [('main', None, 20000)],
+    },
+    'turanga_alt': {
+        'src': 'OLAM_turanga_alt.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 6.0),
+        'parts': [('main', None, 22000)],
+    },
+    'tugai_reed': {
+        'src': 'OLAM_tugai_reed.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 2.5),
+        'parts': [('main', None, 12000)],
+    },
+    'kitchen_pestle': {
+        'src': 'OLAM_kitchen_pestle.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.35),
+        'parts': [('main', None, 4000)],
+    },
+    'kitchen_clay_stove': {
+        'src': 'OLAM_kitchen_clay_stove.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.45),
+        'parts': [('main', None, 8000)],
+    },
+    'kitchen_dastarkhan': {
+        'src': 'OLAM_kitchen_dastarkhan.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 0.55),
+        'parts': [('main', None, 15000)],
+    },
+    'herbarium_journal': {
+        'src': 'OLAM_herbarium_journal.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.25),
+        'parts': [('main', None, 8000)],
+    },
+    # --- пакет 2026-10-30, опознано Claude Code; размеры — под игру, где не сказано иное ---
+    'water_bowl': {
+        # глиняная миска с водой (extra4) для шага «смочить тесто»; поперечник как у триггера миски, 0,3 м
+        'src': 'OLAM_extra4_29.1MB.glb', 'tex': 1024, 'cut_above': 0.17,
+        'scale': ('part_width', 'main', 0.30),
+        'parts': [('main', None, 8000)],
+    },
+    'baker_cushion': {
+        # подушка пекаря (рапида) — купол снизу, стёганая спинка с ручками сверху; 0,32 м, как в миссии
+        'src': '_batch_2026-10-30/batch_07_A3B3DB8A.glb', 'tex': 1024,
+        'scale': ('part_width', 'main', 0.32),
+        'parts': [('main', None, 6000)],
+    },
+    'kitchen_barrel': {
+        'src': '_batch_2026-10-30/batch_04_B2EF9808.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.6),
+        'parts': [('main', None, 6000)],
+    },
+    'camera_trap': {
+        # фотоловушка на столбе — тропа барса
+        'src': '_batch_2026-10-30/batch_17_C1667063.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 1.3),
+        'parts': [('main', None, 6000)],
+    },
+    'mossy_boulder': {
+        'src': '_batch_2026-10-30/batch_19_023FF9E5.glb', 'tex': 2048,
+        'scale': ('part_width', 'main', 1.4),
+        'parts': [('main', None, 6000)],
+    },
+    'eco_scanner': {
+        # ручной эко-сканер натуралиста — модель для EcoScanner (Cursor)
+        'src': '_batch_2026-10-30/batch_21_B3E879E1.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.18),
+        'parts': [('main', None, 4000)],
+    },
+    'flashlight': {
+        # фонарик для ночной тропы — модель для Cursor
+        'src': '_batch_2026-10-30/batch_26_5A7AA782.glb', 'tex': 1024,
+        'scale': ('part_height', 'main', 0.2),
+        'parts': [('main', None, 3000)],
+    },
+    'hub_doors': {
+        # резные двери в раме — архитектура хаба (не предмет миссии)
+        'src': '_batch_2026-10-30/batch_03_BA17E775.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 2.3),
+        'parts': [('main', None, 10000)],
+    },
+    # --- batch 2026-11-01: стены музея/тандыра + чинара/навес (Cursor) ---
+    'museum_wall_long': {
+        'src': 'OLAM_museum_wall_long.glb', 'tex': 2048,
+        'scale': ('part_width', 'main', 6.0),
+        'parts': [('main', None, 12000)],
+    },
+    'museum_wall_gate': {
+        'src': 'OLAM_museum_wall_gate.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 2.6),
+        'parts': [('main', None, 10000)],
+    },
+    'tandoor_wall_plain': {
+        'src': 'OLAM_tandoor_wall_plain.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 2.55),
+        'parts': [('main', None, 10000)],
+    },
+    'tandoor_wall_entrance': {
+        'src': 'OLAM_tandoor_wall_entrance.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 2.55),
+        'parts': [('main', None, 10000)],
+    },
+    'tandoor_wall_niche': {
+        'src': 'OLAM_tandoor_wall_niche.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 2.55),
+        'parts': [('main', None, 10000)],
+    },
+    # REJECT: Rodin отдал «гриб»/юрту вместо камышовой перголы (было OLAM_reed_pergola.glb).
+    # Архив: Models/Rodin/Rejected/rodin_reject_mushroom_yurt/
+    'kitchen_firewood': {
+        'src': 'OLAM_kitchen_firewood.glb', 'tex': 1024,
+        'scale': ('part_width', 'main', 0.40),
+        'parts': [('main', None, 8000)],
+    },
+    'tree_chinar_hub': {
+        'src': 'OLAM_tree_chinar_hub.glb', 'tex': 2048,
+        'scale': ('part_height', 'main', 5.5),
+        'parts': [('main', None, 25000)],
+    },
 }
 
 
@@ -183,6 +368,13 @@ def process(set_id, cfg, src_dir, staging, preview_dir):
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
         bm.to_mesh(obj.data)
         bm.free()
+    if 'cut_above' in cfg:
+        # силуэт человека сросся с моделью (миска extra4): всё выше отметки по высоте Blender Z удаляем
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().z > cfg['cut_above']], context='FACES')
+        bm.to_mesh(obj.data)
+        bm.free()
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.mesh.separate(type='LOOSE')
@@ -190,12 +382,47 @@ def process(set_id, cfg, src_dir, staging, preview_dir):
 
     pieces = [o for o in bpy.context.scene.objects if o.type == 'MESH']
     named, report = {}, {'set': set_id, 'src': cfg['src'], 'parts': [], 'dropped': [], 'unmatched': []}
-    expected = [(name, Vector((c[0], -c[2], c[1])), target) for name, c, target in cfg['parts']]
+    # c=None → одиночный лист Rodin: на нём одна модель, и это все куски вместе. Лепестки, листья, хвост,
+    # ветви у Rodin — отдельные куски; если брать только крупнейший, модель их теряет (цветы тюльпана,
+    # хвост ящерицы, ветви яблони). Выбрасывается только мелкий мусор.
+    auto_parts = [(name, target) for name, c, target in cfg['parts'] if c is None and name is not None]
+    expected = [(name, Vector((c[0], -c[2], c[1])), target)
+                for name, c, target in cfg['parts'] if c is not None]
+    if auto_parts and pieces:
+        name, target = auto_parts[0]
+        keep = [p for p in pieces if tris_of(p) >= 50]
+        for piece in pieces:
+            if piece not in keep:
+                report['dropped'].append({'tris': tris_of(piece), 'auto': True})
+                bpy.data.objects.remove(piece, do_unlink=True)
+        main = max(keep, key=tris_of)
+        if cfg.get('inside_main_only'):
+            # кусок, чей центр вне габаритов основного, — не часть модели (у варана — язык длиной в полметра)
+            lo, hi = world_bbox(main)
+            for piece in [p for p in keep if p is not main]:
+                plo, phi = world_bbox(piece)
+                c = (plo + phi) / 2
+                if not all(lo[i] <= c[i] <= hi[i] for i in range(3)):
+                    report['dropped'].append({'tris': tris_of(piece), 'outside_main': True})
+                    keep.remove(piece)
+                    bpy.data.objects.remove(piece, do_unlink=True)
+        if len(keep) > 1:
+            bpy.context.view_layer.update()
+            for o in list(bpy.context.view_layer.objects):
+                o.select_set(o in keep)
+            bpy.context.view_layer.objects.active = main
+            bpy.ops.object.join()
+        main.name = main.data.name = f'{set_id}_{name}'
+        named[name] = (main, target)
+        report['joined_pieces'] = len(keep)
+        pieces = []
     for piece in pieces:
         lo, hi = world_bbox(piece)
         centre = (lo + hi) / 2
         best = min(expected, key=lambda e: (e[1] - centre).length)
-        if (best[1] - centre).length > 0.08 or tris_of(piece) < 150:
+        # одиночные листы: допуск шире (0.5), иначе центр bbox часто чуть смещён
+        tol = 0.5 if len(expected) == 1 else 0.08
+        if (best[1] - centre).length > tol or tris_of(piece) < 150:
             report['unmatched'].append({'tris': tris_of(piece), 'centre': [round(v, 3) for v in centre]})
             bpy.data.objects.remove(piece, do_unlink=True)
             continue

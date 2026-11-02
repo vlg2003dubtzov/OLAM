@@ -35,7 +35,7 @@ namespace Olam.EditorTools
             new()
             {
                 id = "Nature", scene = "NatureDome", cover = "Cover_Nature.jpg", focus = new Vector2(0.40f, 0.5f),
-                title = new LText("Купол природы", "Tabiat gumbazi", "Nature Dome"),
+                title = new LText("Олам природы", "Tabiat Olami", "Olam Nature"),
                 kicker = new LText("Природа · Экспедиция юного натуралиста", "Tabiat · Yosh tabiatshunos ekspeditsiyasi",
                     "Nature · Young naturalist's expedition"),
                 question = new LText("Как растения и звери выживают в пустыне, горах и тугаях?",
